@@ -10,7 +10,7 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = 'gemini-flash-latest'; // موديل من الفئة المجانية
+const MODEL = 'gemini-flash-latest'; // اسم دايم التحديث - بيوجّه تلقائيًا لأحدث موديل Flash متاح
 
 if (!API_KEY) {
   console.error('❌ لازم تحط GEMINI_API_KEY في متغيرات البيئة (environment variables) قبل ما تشغل السيرفر.');
@@ -46,7 +46,10 @@ app.post('/api/autofill', async (req, res) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 1500 },
+        generationConfig: {
+          maxOutputTokens: 1500,
+          responseMimeType: 'application/json',
+        },
       }),
       signal: controller.signal,
     });
@@ -63,7 +66,9 @@ app.post('/api/autofill', async (req, res) => {
     }
 
     // بنحوّل رد Gemini لنفس الشكل اللي كود الصفحة متوقعه: { content: [{ type: "text", text: "..." }] }
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    let text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    // شبكة أمان: لو النموذج حط علامات markdown حوالين الـ JSON بالغلط، بنشيلها
+    text = text.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
     return res.json({ content: [{ type: 'text', text }] });
   } catch (err) {
     if (err.name === 'AbortError') {

@@ -1,0 +1,4 @@
+# انسخ محتوى الملف ده في ملف اسمه .env لو هتشغل السيرفر على جهازك
+# أو، لو ناشر على Railway/Render: متحتاجش الملف ده خالص - حط المفتاح مباشرة في تبويب Variables/Environment Variables بتاع الاستضافة
+
+GEMINI_API_KEY=your_key_here

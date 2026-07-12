@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دليل الأدوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --bg-glow: rgba(217, 119, 6, .07);
+    --panel: #ffffff;
+    --panel-border: #e9e5da;
+    --text: #21201c;
+    --subtext: #7a756b;
+    --card: #ffffff;
+    --card-border: #eae6db;
+    --input-bg: #fefdfb;
+    --input-border: #ddd7c8;
+    --accent: #a8560f;
+    --accent-bg: #d9770c;
+    --accent-bg-hover: #b8630a;
+    --divider: #eae6db;
+    --teal: #0f6b60;
+    --teal-bg: #e9f6f2;
+    --danger: #d6365a;
+    --hover-bg: #f1efe8;
+    --shadow-sm: 0 1px 2px rgba(60, 50, 30, .06);
+    --shadow-md: 0 10px 28px rgba(60, 50, 30, .10);
+    --c-tablet: #d9770c;
+    --c-tablet-fg: #a8560f;
+    --c-injection: #e0355f;
+    --c-injection-fg: #b91d49;
+    --c-syrup: #0f7fb0;
+    --c-syrup-fg: #0a5d82;
+    --c-effervescent: #7c4fd9;
+    --c-effervescent-fg: #6135b0;
+    --c-ointment: #16a34a;
+    --c-ointment-fg: #157a3a;
+    --c-drops: #4f46e5;
+    --c-drops-fg: #3c34c2;
+    --c-accessories: #78716c;
+    --c-accessories-fg: #57534e;
+  }
+  html.dark {
+    --bg: #0c1210;
+    --bg-glow: rgba(45, 212, 191, .06);
+    --panel: #121a17;
+    --panel-border: #22302b;
+    --text: #f2f1ec;
+    --subtext: #93a39c;
+    --card: #121a17;
+    --card-border: #22302b;
+    --input-bg: #17211d;
+    --input-border: #2a3a34;
+    --accent: #fbbf5a;
+    --accent-bg: #e08a1f;
+    --accent-bg-hover: #f2a13a;
+    --divider: #22302b;
+    --teal: #4fd8c4;
+    --teal-bg: rgba(20, 90, 80, .35);
+    --danger: #ff7a95;
+    --hover-bg: #1a2521;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, .45);
+    --c-tablet: #f0a942;
+    --c-tablet-fg: #f0a942;
+    --c-injection: #ff7591;
+    --c-injection-fg: #ff7591;
+    --c-syrup: #5cc2ee;
+    --c-syrup-fg: #5cc2ee;
+    --c-effervescent: #b697f2;
+    --c-effervescent-fg: #b697f2;
+    --c-ointment: #4ade80;
+    --c-ointment-fg: #4ade80;
+    --c-drops: #939bfa;
+    --c-drops-fg: #939bfa;
+    --c-accessories: #d6d3d1;
+    --c-accessories-fg: #d6d3d1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 420px at 15% -10%, var(--bg-glow), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+    transition: background .3s ease, color .3s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display-font { font-family: 'Noto Naskh Arabic', Tahoma, sans-serif; letter-spacing: .2px; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 16px 0 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; }
+  .brand-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(150deg, var(--accent-bg), var(--c-injection) 130%);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 21px; box-shadow: var(--shadow-sm);
+    transform: rotate(-4deg);
+  }
+  .brand h1 { font-size: 18px; margin: 0; font-weight: 700; }
+  .brand p { font-size: 12px; margin: 3px 0 0; color: var(--subtext); }
+  .icon-btn {
+    padding: 8px; border-radius: 11px; border: 1px solid var(--card-border);
+    background: var(--card); color: var(--text); cursor: pointer; display: flex;
+    transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .icon-btn:hover { background: var(--hover-bg); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .icon-btn svg, button svg { width: 16px; height: 16px; }
+  .sync-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--subtext); }
+  .sync-badge svg { width: 14px; height: 14px; }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  .tabs { display: flex; gap: 8px; padding: 0 0 14px; }
+  .chip {
+    display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; border: 1px solid var(--card-border); background: var(--card);
+    color: var(--subtext); cursor: pointer; white-space: nowrap;
+    transition: background .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .chip:hover { background: var(--hover-bg); transform: translateY(-1px); }
+  .chip.active { background: var(--accent-bg); color: white; border-color: transparent; box-shadow: var(--shadow-sm); }
+  .chip svg { width: 14px; height: 14px; }
+
+  main { padding: 26px 0 40px; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .search-box {
+    flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--input-border); background: var(--input-bg); border-radius: 13px; padding: 10px 13px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box:focus-within { border-color: var(--accent-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-bg) 18%, transparent); }
+  .search-box svg { width: 16px; height: 16px; color: var(--subtext); flex-shrink: 0; }
+  .search-box input {
+    border: none; outline: none; background: transparent; width: 100%; font-size: 14px; color: var(--text);
+    font-family: inherit;
+  }
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--accent-bg); color: white; border: none; padding: 10px 18px;
+    border-radius: 13px; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    font-family: inherit; box-shadow: var(--shadow-sm);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn-primary:hover { background: var(--accent-bg-hover); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+  .empty-state {
+    text-align: center; padding: 60px 20px; border: 1.5px dashed var(--card-border); border-radius: 20px;
+  }
+  .empty-state .empty-icon {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--teal-bg); color: var(--teal);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 26px;
+  }
+  .empty-state .empty-icon svg { width: 24px; height: 24px; }
+  .empty-state p { font-size: 14px; color: var(--subtext); margin: 0; }
+
+  .med-list { display: flex; flex-direction: column; gap: 12px; }
+  .med-card {
+    border: 1px solid var(--card-border); background: var(--card); border-radius: 18px; padding: 17px;
+    box-shadow: var(--shadow-sm); transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .med-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .med-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .med-card-left { display: flex; align-items: flex-start; gap: 13px; min-width: 0; }
+  .form-icon {
+    --fc: var(--teal);
+    width: 42px; height: 42px; border-radius: 13px;
+    background: color-mix(in srgb, var(--fc) 16%, var(--card));
+    color: var(--fc);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px;
+  }
+  .med-names { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .med-names h3 { margin: 0; font-size: 16.5px; font-weight: 700; }
+  .med-names span { font-size: 13px; color: var(--subtext); }
+  .form-tag {
+    --fc: var(--teal);
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--fc) 14%, var(--card)); color: var(--fc);
+  }
+  .form-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fc); }
+  .med-card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .med-card-actions .icon-btn.edit { color: var(--teal); }
+  .med-card-actions .icon-btn.edit:hover { background: color-mix(in srgb, var(--teal) 14%, var(--card)); }
+  .med-card-actions .icon-btn.del { color: var(--danger); }
+  .med-card-actions .icon-btn.del:hover { background: color-mix(in srgb, var(--danger) 14%, var(--card)); }
+  .ing-row { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; text-align: right;}
+  .ing-tag {
+    font-size: 12px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--card-border);
+    background: color-mix(in srgb, var(--teal) 6%, var(--card));
+  }
+  .usage-line { margin-top: 13px; font-size: 14px; line-height: 1.6; }
+  .usage-line b { color: var(--accent); }
+  .warn-box {
+    margin-top: 13px; border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--card-border));
+    background: color-mix(in srgb, var(--danger) 6%, var(--card));
+    border-radius: 12px; padding: 11px 12px;
+  }
+  .warn-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--danger); margin-bottom: 5px; }
+  .warn-title svg { width: 14px; height: 14px; }
+  .warn-box ul { margin: 0; padding-right: 16px; font-size: 12.5px; line-height: 1.6; }
+  .warn-box li { margin-bottom: 2px; }
+
+  .backup-bar {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--divider);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 12px; color: var(--subtext);
+  }
+  .backup-bar a, .backup-bar button {
+    display: flex; align-items: center; gap: 6px; background: none; border: none; color: var(--subtext);
+    cursor: pointer; font-size: 12px; padding: 0; font-family: inherit;
+  }
+  .backup-bar a:hover, .backup-bar button:hover { color: var(--accent); }
+  .backup-bar svg { width: 14px; height: 14px; }
+  .backup-spacer { margin-inline-start: auto; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(20,16,8,.5); display: flex; align-items: center;
+    justify-content: center; z-index: 30; padding: 20px; backdrop-filter: blur(2px);
+  }
+  .modal {
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; border-radius: 22px;
+    border: 1px solid var(--card-border); background: var(--card); padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .modal-head h2 { margin: 0; font-size: 18px; font-weight: 700; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--subtext); }
+  .field input, .field textarea {
+    width: 100%; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text);
+    border-radius: 11px; padding: 9px 12px; font-size: 14px; outline: none; font-family: inherit;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--accent-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-bg) 16%, transparent); }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ing-edit-row { display: flex; gap: 8px; margin-bottom: 8px; direction: ltr; }
+  .ing-edit-row input { font-family: 'IBM Plex Mono', monospace; }
+  .ing-edit-row input:first-child { flex: 1; }
+  .ing-edit-row input:nth-child(2) { max-width: 120px; }
+  .ing-remove { background: none; border: none; color: var(--danger); cursor: pointer; flex-shrink: 0; display:flex; align-items:center; }
+  .add-ing-btn {
+    background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 600; display: flex; align-items: center;
+    gap: 4px; cursor: pointer; font-family: inherit; padding: 0;
+  }
+  .field-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .field-head label { margin: 0; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  .btn-ghost {
+    padding: 9px 16px; border-radius: 11px; font-size: 14px; border: 1px solid var(--card-border);
+    background: var(--input-bg); color: var(--text); cursor: pointer; font-family: inherit;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn-ghost:hover { background: var(--hover-bg); transform: translateY(-1px); }
+  .btn-danger {
+    padding: 9px 16px; border-radius: 11px; font-size: 14px; border: none; background: var(--danger);
+    color: white; cursor: pointer; font-family: inherit; transition: opacity .15s ease, transform .15s ease;
+  }
+  .btn-danger:hover { opacity: .9; transform: translateY(-1px); }
+  .confirm-modal { max-width: 380px; }
+
+  #autofillBtn { color: var(--accent); border-color: color-mix(in srgb, var(--accent-bg) 40%, var(--card-border)); }
+  #autofillBtn:hover { background: color-mix(in srgb, var(--accent-bg) 10%, var(--card)); }
+
+  .practice-hint { font-size: 12.5px; color: var(--subtext); margin-bottom: 18px; line-height: 1.7; }
+  .practice-card {
+    --fc: var(--teal);
+    border: 1px solid var(--card-border); background: var(--card); border-radius: 22px; padding: 28px;
+    box-shadow: var(--shadow-md); border-top: 4px solid var(--fc); position: relative; overflow: hidden;
+  }
+  .practice-form-badge {
+    --fc: var(--teal);
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 5px 13px;
+    border-radius: 999px; background: color-mix(in srgb, var(--fc) 15%, var(--card)); color: var(--fc); margin-bottom: 16px;
+  }
+  .practice-card h3 { font-size: 25px; margin: 0 0 4px; font-weight: 700; }
+  .practice-card .en-name { font-size: 15px; color: var(--subtext); margin: 0 0 16px; }
+  .reveal-btn {
+    display: flex; align-items: center; gap: 8px; background: color-mix(in srgb, var(--accent-bg) 12%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--accent-bg) 30%, var(--card-border)); color: var(--accent);
+    font-size: 14px; font-weight: 700; cursor: pointer; padding: 9px 16px; border-radius: 12px; font-family: inherit;
+    transition: transform .15s ease;
+  }
+  .reveal-btn:hover { transform: translateY(-1px); }
+  .reveal-section { border-top: 1px solid var(--divider); padding-top: 18px; margin-top: 18px; }
+  .hide-btn {
+    display: flex; align-items: center; gap: 6px; background: none; border: none; color: var(--subtext);
+    font-size: 12px; cursor: pointer; padding: 0; margin-top: 12px; font-family: inherit;
+  }
+  .next-btn {
+    margin-top: 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--accent-bg); color: white; border: none; padding: 13px; border-radius: 15px;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: var(--shadow-sm);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .next-btn:hover { background: var(--accent-bg-hover); transform: translateY(-1px); }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-top">
+    <div class="brand">
+      <div class="brand-icon">💊</div>
+      <div>
+        <h1 class="display-font">دليل الأدوية</h1>
+        <p>مرجعك أثناء التدريب في الصيدلية</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="sync-badge" id="syncBadge"></div>
+      <button class="icon-btn" id="themeToggle" aria-label="تبديل المظهر"></button>
+    </div>
+  </div>
+  <div class="wrap tabs">
+    <button class="chip" id="tabLibrary"><i data-feather="book-open"></i> المكتبة</button>
+    <button class="chip" id="tabPractice"><i data-feather="shuffle"></i> تمرين عشوائي</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="libraryView">
+    <div class="toolbar">
+      <div class="search-box">
+        <i data-feather="search"></i>
+        <input id="searchInput" type="text" placeholder="ابحث بالاسم التجاري أو المادة الفعالة..." />
+      </div>
+      <button class="btn-primary" id="addBtn"><i data-feather="plus"></i> إضافة دواء</button>
+    </div>
+    <div class="chips-row" id="formChips"></div>
+    <div id="resultsContainer"></div>
+    <div class="backup-bar">
+      <button id="exportBtn"><i data-feather="download"></i> تصدير نسخة احتياطية</button>
+      <button id="importBtn"><i data-feather="upload"></i> استيراد نسخة احتياطية</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" />
+      <span class="backup-spacer" id="countLabel"></span>
+    </div>
+  </div>
+
+  <div id="practiceView" class="hidden">
+    <p class="practice-hint">هيطلعلك اسم دواء واستخدامه ونوعه، وأنت روح جيبه من الرف وحاول تفتكر المادة الفعالة وتركيزها وموانع الاستخدام، وبعدين افتح الإجابة للمراجعة.</p>
+    <div class="chips-row" id="practiceChips"></div>
+    <div id="practiceCardContainer"></div>
+    <button class="next-btn" id="nextRandomBtn"><i data-feather="shuffle"></i> دواء عشوائي تاني</button>
+  </div>
+</main>
+
+<div id="modalRoot"></div>
+
+<script>
+const FORM_TYPES = [
+  { key: "tablet", ar: "قرص", en: "Tablet", emoji: "💊", cvar: "--c-tablet" },
+  { key: "injection", ar: "حقن", en: "Injection", emoji: "💉", cvar: "--c-injection" },
+  { key: "syrup", ar: "شراب", en: "Syrup", emoji: "🥄", cvar: "--c-syrup" },
+  { key: "effervescent", ar: "فوار", en: "Effervescent", emoji: "🫧", cvar: "--c-effervescent" },
+  { key: "ointment", ar: "مرهم", en: "Ointment", emoji: "🧴", cvar: "--c-ointment" },
+  { key: "drops", ar: "نقط", en: "Drops", emoji: "💧", cvar: "--c-drops" },
+  { key: "accessories", ar: "اكسسوارات", en: "Accessories", emoji: "🩹", cvar: "--c-accessories" },
+];
+
+function uid() {
+  return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+function esc(str) {
+  return (str || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formInfo(key) {
+  return FORM_TYPES.find(f => f.key === key) || FORM_TYPES[0];
+}
+function emptyDraft() {
+  return { id: null, form: 'tablet', nameAr: '', nameEn: '', usageAr: '', warningsAr: '',
+    ingredients: [{ id: uid(), name: '', concentration: '' }] };
+}
+
+const state = {
+  theme: 'light',
+  medications: [],
+  ready: false,
+  query: '',
+  formFilter: 'all',
+  mode: 'library',
+  practiceFormFilter: 'all',
+  practiceMed: null,
+  practiceRevealed: false,
+  lastPracticeId: null,
+};
+
+let saveTimer = null;
+let lastSavedSnapshot = null;
+
+function setSyncStatus(status) {
+  const el = document.getElementById('syncBadge');
+  const map = {
+    idle: { icon: 'cloud', label: 'محفوظ', color: 'var(--subtext)' },
+    saving: { icon: 'loader', label: 'بيحفظ...', color: 'var(--accent)', spin: true },
+    saved: { icon: 'cloud', label: 'متزامن', color: 'var(--teal)' },
+    error: { icon: 'cloud-off', label: 'هيحفظ لما يرجع الاتصال', color: 'var(--danger)' },
+  };
+  const s = map[status] || map.idle;
+  el.style.color = s.color;
+  el.innerHTML = `<i data-feather="${s.icon}" class="${s.spin ? 'spin' : ''}"></i><span>${s.label}</span>`;
+  feather.replace();
+}
+
+function scheduleSave() {
+  const snapshot = JSON.stringify(state.medications);
+  if (snapshot === lastSavedSnapshot) return;
+  setSyncStatus('saving');
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const result = await window.storage.set('medications', snapshot, false);
+      if (result) { lastSavedSnapshot = snapshot; setSyncStatus('saved'); }
+      else setSyncStatus('error');
+    } catch (e) { setSyncStatus('error'); }
+  }, 600);
+}
+
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', state.theme === 'dark');
+  const btn = document.getElementById('themeToggle');
+  btn.innerHTML = state.theme === 'dark' ? '<i data-feather="sun"></i>' : '<i data-feather="moon"></i>';
+  feather.replace();
+  window.storage.set('theme', state.theme, false).catch(() => {});
+}
+
+function renderChips(container, activeKey, onSelectAll, onSelectForm) {
+  let html = `<button class="chip ${activeKey === 'all' ? 'active' : ''}" data-all>الكل</button>`;
+  FORM_TYPES.forEach(f => {
+    const activeStyle = activeKey === f.key ? `style="background:var(${f.cvar});"` : '';
+    html += `<button class="chip ${activeKey === f.key ? 'active' : ''}" data-form="${f.key}" ${activeStyle}>${f.emoji} ${f.ar}</button>`;
+  });
+  container.innerHTML = html;
+  container.querySelector('[data-all]').onclick = onSelectAll;
+  container.querySelectorAll('[data-form]').forEach(btn => {
+    btn.onclick = () => onSelectForm(btn.getAttribute('data-form'));
+  });
+}
+
+function medCardHTML(med) {
+  const fi = formInfo(med.form);
+  const warnings = (med.warningsAr || '').split('\n').map(w => w.trim()).filter(Boolean);
+  const ingHTML = med.ingredients.filter(i => i.name || i.concentration).map(i =>
+    `<span class="ing-tag mono">${esc(i.name)}${i.concentration ? ' — ' + esc(i.concentration) : ''}</span>`
+  ).join('');
+  const warnHTML = warnings.length ? `
+    <div class="warn-box">
+      <div class="warn-title"><i data-feather="alert-triangle"></i> تحذيرات وموانع الاستخدام</div>
+      <ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+    </div>` : '';
+  return `
+    <div class="med-card" data-id="${med.id}">
+      <div class="med-card-top">
+        <div class="med-card-left">
+          <div class="form-icon" style="--fc:var(${fi.cvar})">${fi.emoji}</div>
+          <div>
+            <div class="med-names">
+              <h3>${esc(med.nameAr) || '—'}</h3>
+              <span class="mono" dir="ltr">${esc(med.nameEn)}</span>
+            </div>
+            <span class="form-tag" style="--fc:var(${fi.cvar})"><span class="dot"></span>${fi.ar} · ${fi.en}</span>
+          </div>
+        </div>
+        <div class="med-card-actions">
+          <button class="icon-btn edit" data-edit="${med.id}" aria-label="تعديل"><i data-feather="edit-2"></i></button>
+          <button class="icon-btn del" data-delete="${med.id}" aria-label="حذف"><i data-feather="trash-2"></i></button>
+        </div>
+      </div>
+      ${ingHTML ? `<div class="ing-row">${ingHTML}</div>` : ''}
+      ${med.usageAr ? `<div class="usage-line"><b>الاستخدام: </b>${esc(med.usageAr)}</div>` : ''}
+      ${warnHTML}
+    </div>`;
+}
+
+function updateResults() {
+  const q = state.query.trim().toLowerCase();
+  const filtered = state.medications.filter(m => {
+    const matchesQuery = !q || m.nameAr.toLowerCase().includes(q) || m.nameEn.toLowerCase().includes(q) ||
+      m.ingredients.some(i => i.name.toLowerCase().includes(q));
+    const matchesForm = state.formFilter === 'all' || m.form === state.formFilter;
+    return matchesQuery && matchesForm;
+  });
+  const container = document.getElementById('resultsContainer');
+  if (filtered.length === 0) {
+    const msg = state.medications.length === 0
+      ? 'لسه معملتش أي دواء. دوس على "إضافة دواء" للبدء.'
+      : 'مفيش نتائج مطابقة للبحث.';
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i data-feather="package"></i></div><p>${msg}</p></div>`;
+  } else {
+    container.innerHTML = `<div class="med-list">${filtered.map(medCardHTML).join('')}</div>`;
+    container.querySelectorAll('[data-edit]').forEach(btn => {
+      btn.onclick = () => openEditModal(btn.getAttribute('data-edit'));
+    });
+    container.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.onclick = () => openConfirmDelete(btn.getAttribute('data-delete'));
+    });
+  }
+  document.getElementById('countLabel').textContent = state.medications.length + ' دواء محفوظ';
+  feather.replace();
+}
+
+function updateFormChips() {
+  renderChips(document.getElementById('formChips'), state.formFilter,
+    () => { state.formFilter = 'all'; updateFormChips(); updateResults(); },
+    (key) => { state.formFilter = key; updateFormChips(); updateResults(); });
+}
+
+function pickRandom(formKey) {
+  const pool = state.medications.filter(m => formKey === 'all' || m.form === formKey);
+  if (pool.length === 0) { state.practiceMed = null; renderPractice(); return; }
+  let candidates = pool;
+  if (pool.length > 1 && state.lastPracticeId) {
+    const withoutLast = pool.filter(m => m.id !== state.lastPracticeId);
+    if (withoutLast.length > 0) candidates = withoutLast;
+  }
+  const next = candidates[Math.floor(Math.random() * candidates.length)];
+  state.lastPracticeId = next.id;
+  state.practiceMed = next;
+  state.practiceRevealed = false;
+  renderPractice();
+}
+
+function renderPracticeChips() {
+  renderChips(document.getElementById('practiceChips'), state.practiceFormFilter,
+    () => { state.practiceFormFilter = 'all'; renderPracticeChips(); pickRandom('all'); },
+    (key) => { state.practiceFormFilter = key; renderPracticeChips(); pickRandom(key); });
+}
+
+function renderPractice() {
+  const container = document.getElementById('practiceCardContainer');
+  const nextBtn = document.getElementById('nextRandomBtn');
+  if (state.medications.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i data-feather="shuffle"></i></div><p>ضيف أدوية في المكتبة الأول عشان تقدر تستخدم التمرين العشوائي.</p></div>`;
+    nextBtn.classList.add('hidden');
+    feather.replace();
+    return;
+  }
+  nextBtn.classList.remove('hidden');
+  const med = state.practiceMed;
+  if (!med) {
+    container.innerHTML = `<div class="empty-state"><p>مفيش أدوية من النوع ده في المكتبة.</p></div>`;
+    feather.replace();
+    return;
+  }
+  const fi = formInfo(med.form);
+  const warnings = (med.warningsAr || '').split('\n').map(w => w.trim()).filter(Boolean);
+  const ingHTML = med.ingredients.filter(i => i.name || i.concentration).map(i =>
+    `<span class="ing-tag mono">${esc(i.name)}${i.concentration ? ' — ' + esc(i.concentration) : ''}</span>`
+  ).join('');
+  const warnHTML = warnings.length ? `
+    <div class="warn-box">
+      <div class="warn-title"><i data-feather="alert-triangle"></i> تحذيرات وموانع الاستخدام</div>
+      <ul>${warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+    </div>` : '';
+
+  container.innerHTML = `
+    <div class="practice-card" style="--fc:var(${fi.cvar})">
+      <span class="practice-form-badge" style="--fc:var(${fi.cvar})">${fi.emoji} ${fi.ar} · ${fi.en}</span>
+      <h3>${esc(med.nameAr) || '—'}</h3>
+      <p class="en-name mono" dir="ltr">${esc(med.nameEn)}</p>
+      ${med.usageAr ? `<div class="usage-line"><b>الاستخدام: </b>${esc(med.usageAr)}</div>` : ''}
+      <div class="reveal-section">
+        ${state.practiceRevealed ? `
+          <div class="ing-row" style="margin-top:0">${ingHTML}</div>
+          ${warnHTML}
+          <button class="hide-btn" id="hideAnswerBtn"><i data-feather="eye-off"></i> إخفاء الإجابة</button>
+        ` : `
+          <button class="reveal-btn" id="showAnswerBtn"><i data-feather="eye"></i> إظهار المادة الفعالة والتحذيرات</button>
+        `}
+      </div>
+    </div>`;
+  feather.replace();
+  if (state.practiceRevealed) {
+    document.getElementById('hideAnswerBtn').onclick = () => { state.practiceRevealed = false; renderPractice(); };
+  } else {
+    document.getElementById('showAnswerBtn').onclick = () => { state.practiceRevealed = true; renderPractice(); };
+  }
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.getElementById('tabLibrary').classList.toggle('active', mode === 'library');
+  document.getElementById('tabPractice').classList.toggle('active', mode === 'practice');
+  document.getElementById('libraryView').classList.toggle('hidden', mode !== 'library');
+  document.getElementById('practiceView').classList.toggle('hidden', mode !== 'practice');
+  if (mode === 'practice') {
+    renderPracticeChips();
+    pickRandom(state.practiceFormFilter);
+  }
+}
+
+// ---------- Add / Edit modal ----------
+function openEditModal(id) {
+  const med = state.medications.find(m => m.id === id);
+  if (!med) return;
+  openModal(JSON.parse(JSON.stringify(med)));
+}
+function openAddModal() { openModal(emptyDraft()); }
+
+function ingredientRowHTML(ing) {
+  return `
+    <div class="ing-edit-row" data-ing-id="${ing.id}">
+      <input type="text" placeholder="Active ingredient e.g. Paracetamol" value="${esc(ing.name)}" data-ing-field="name" />
+      <input type="text" placeholder="500 mg" value="${esc(ing.concentration)}" data-ing-field="concentration" />
+      <button class="ing-remove" data-ing-remove="${ing.id}"><i data-feather="x"></i></button>
+    </div>`;
+}
+
+function renderIngredientRows(draft, container) {
+  container.innerHTML = draft.ingredients.map(ingredientRowHTML).join('');
+  container.querySelectorAll('[data-ing-id]').forEach(row => {
+    const id = row.getAttribute('data-ing-id');
+    row.querySelectorAll('input').forEach(input => {
+      input.oninput = () => {
+        const field = input.getAttribute('data-ing-field');
+        const ing = draft.ingredients.find(i => i.id === id);
+        ing[field] = input.value;
+      };
+    });
+    const removeBtn = row.querySelector('[data-ing-remove]');
+    if (draft.ingredients.length > 1) {
+      removeBtn.onclick = () => {
+        draft.ingredients = draft.ingredients.filter(i => i.id !== id);
+        renderIngredientRows(draft, container);
+      };
+    } else {
+      removeBtn.style.visibility = 'hidden';
+    }
+  });
+  feather.replace();
+}
+
+function openModal(draft) {
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `
+    <div class="overlay" id="editOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>${draft.id ? 'تعديل الدواء' : 'إضافة دواء جديد'}</h2>
+          <button class="icon-btn" id="closeModalBtn"><i data-feather="x"></i></button>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>الاسم التجاري (عربي)</label>
+            <input type="text" id="fNameAr" placeholder="مثال: بانادول" value="${esc(draft.nameAr)}" />
+          </div>
+          <div class="field">
+            <label>Trade Name (English)</label>
+            <input type="text" id="fNameEn" class="mono" dir="ltr" placeholder="e.g. Panadol" value="${esc(draft.nameEn)}" />
+          </div>
+        </div>
+        <div class="field">
+          <button type="button" class="btn-ghost" id="autofillBtn" style="width:100%; justify-content:center; display:flex; align-items:center; gap:8px;">
+            <i data-feather="search"></i> ابحث واملأ البيانات تلقائيًا
+          </button>
+          <p style="font-size:11px; color:var(--subtext); margin-top:6px;" id="autofillHint">البحث بيستخدم الذكاء الاصطناعي، راجع البيانات كويس قبل ما تحفظ.</p>
+        </div>
+        <div class="field">
+          <label>الشكل الصيدلي</label>
+          <div class="form-chip-row" id="formChipRow"></div>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>المواد الفعالة والتركيزات (English)</label>
+            <button class="add-ing-btn" id="addIngBtn"><i data-feather="plus"></i> إضافة</button>
+          </div>
+          <div id="ingredientsContainer"></div>
+        </div>
+        <div class="field">
+          <label>الاستخدام (بالعربي)</label>
+          <textarea id="fUsage" placeholder="يُستخدم لتسكين الألم وخفض الحرارة...">${esc(draft.usageAr)}</textarea>
+        </div>
+        <div class="field">
+          <label>تحذيرات وموانع الاستخدام (سطر لكل تحذير)</label>
+          <textarea id="fWarnings" placeholder="يُمنع مع مرضى الفشل الكبدي">${esc(draft.warningsAr)}</textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="cancelModalBtn">إلغاء</button>
+          <button class="btn-primary" id="saveModalBtn">حفظ</button>
+        </div>
+      </div>
+    </div>`;
+
+  const formChipRow = document.getElementById('formChipRow');
+  function renderFormChips() {
+    formChipRow.innerHTML = FORM_TYPES.map(f => `
+      <button type="button" class="chip ${draft.form === f.key ? 'active' : ''}" data-form-choice="${f.key}"
+        style="${draft.form === f.key ? `background:var(${f.cvar});` : ''}">
+        ${f.emoji} ${f.ar} <span style="opacity:.7">/ ${f.en}</span>
+      </button>`).join('');
+    formChipRow.querySelectorAll('[data-form-choice]').forEach(btn => {
+      btn.onclick = () => { draft.form = btn.getAttribute('data-form-choice'); renderFormChips(); };
+    });
+  }
+  renderFormChips();
+
+  const ingContainer = document.getElementById('ingredientsContainer');
+  renderIngredientRows(draft, ingContainer);
+  document.getElementById('addIngBtn').onclick = () => {
+    draft.ingredients.push({ id: uid(), name: '', concentration: '' });
+    renderIngredientRows(draft, ingContainer);
+  };
+
+  document.getElementById('fNameAr').oninput = (e) => draft.nameAr = e.target.value;
+  document.getElementById('fNameEn').oninput = (e) => draft.nameEn = e.target.value;
+  document.getElementById('fUsage').oninput = (e) => draft.usageAr = e.target.value;
+  document.getElementById('fWarnings').oninput = (e) => draft.warningsAr = e.target.value;
+
+  document.getElementById('autofillBtn').onclick = () => autofillDraft(draft, renderFormChips, ingContainer);
+
+  document.getElementById('closeModalBtn').onclick = closeModal;
+  document.getElementById('cancelModalBtn').onclick = closeModal;
+  document.getElementById('editOverlay').onclick = (e) => { if (e.target.id === 'editOverlay') closeModal(); };
+  document.getElementById('saveModalBtn').onclick = () => saveDraft(draft);
+
+  feather.replace();
+}
+
+async function autofillDraft(draft, renderFormChips, ingContainer) {
+  const nameQuery = (draft.nameAr || draft.nameEn || '').trim();
+  const hint = document.getElementById('autofillHint');
+  if (!nameQuery) {
+    if (hint) { hint.textContent = 'اكتب الاسم التجاري الأول (عربي أو إنجليزي) قبل البحث.'; hint.style.color = 'var(--danger)'; }
+    return;
+  }
+  const btn = document.getElementById('autofillBtn');
+  if (!btn) return;
+  const originalHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i data-feather="loader" class="spin"></i> بيبحث...';
+  if (hint) { hint.textContent = 'بيدور على الإنترنت... ده ممكن ياخد لحظات.'; hint.style.color = 'var(--subtext)'; }
+  feather.replace();
+
+  const formKeysList = FORM_TYPES.map((f) => f.key).join(' أو ');
+  const prompt = `ابحث عن معلومات دوائية دقيقة عن الدواء التجاري "${nameQuery}" (فضّل بيانات النسخة المصرية لو موجودة، وإلا استخدم أشهر نسخة عالمية معروفة).
+رد بكائن JSON صالح فقط - من غير أي نص قبله أو بعده، من غير علامات markdown أو backticks، من غير أي استشهادات أو أقواس مراجع - بالشكل ده بالظبط:
+{
+  "nameAr": "الاسم التجاري بالعربي",
+  "nameEn": "Trade name in English",
+  "form": "${formKeysList}",
+  "ingredients": [{"name": "Active ingredient in English", "concentration": "e.g. 500 mg"}],
+  "usageAr": "استخدام الدواء بالعربي في جملة أو جملتين",
+  "warningsAr": "كل تحذير أو مانع استخدام في سطر منفصل، بالعربي"
+}
+لو معندكش بيانات موثوقة عن الدواء ده، رجّع نفس الشكل بس خلي usageAr يساوي "لم يتم العثور على بيانات موثوقة" واترك باقي الحقول فاضية أو مصفوفة فاضية.`;
+
+  // رابط السيرفر الوسيط اللي بيحتفظ بمفتاح API بأمان (شوف ملف README.md بتاع medguide-server)
+  const PROXY_URL = 'https://your-server-url.example.com/api/autofill';
+
+  let rawText = '';
+  try {
+    let response;
+    try {
+      response = await fetch(PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+    } catch (networkErr) {
+      throw new Error('تعذر الاتصال بالسيرفر الوسيط. تأكد إن رابط PROXY_URL في الكود صحيح وإن السيرفر شغال (راجع README.md).');
+    }
+
+    if (!response.ok) {
+      let detail = '';
+      try { const errJson = await response.json(); detail = errJson?.error?.message || JSON.stringify(errJson); } catch (_) {}
+      throw new Error(`فشل الطلب (${response.status}). ${detail}`);
+    }
+
+    const data = await response.json();
+    rawText = (data.content || []).map((b) => b.text || '').filter(Boolean).join('\n');
+    if (!rawText.trim()) {
+      throw new Error('الرد رجع فاضي من غير نص. جرب تاني.');
+    }
+
+    const clean = rawText.replace(/```json|```/g, '').trim();
+    const jsonStart = clean.indexOf('{');
+    const jsonEnd = clean.lastIndexOf('}');
+    if (jsonStart === -1 || jsonEnd === -1) {
+      throw new Error('الرد مجاش بصيغة JSON. جرب تكتب الاسم التجاري بشكل مختلف.');
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(clean.slice(jsonStart, jsonEnd + 1));
+    } catch (parseErr) {
+      throw new Error('حصلت مشكلة في قراءة الرد. جرب تاني.');
+    }
+
+    if (parsed.usageAr === 'لم يتم العثور على بيانات موثوقة') {
+      if (hint) { hint.textContent = 'معنديش بيانات موثوقة عن الدواء ده - راجع الاسم أو املأ البيانات يدويًا.'; hint.style.color = 'var(--danger)'; }
+      return;
+    }
+
+    if (parsed.nameAr) draft.nameAr = parsed.nameAr;
+    if (parsed.nameEn) draft.nameEn = parsed.nameEn;
+    if (parsed.form && FORM_TYPES.some((f) => f.key === parsed.form)) draft.form = parsed.form;
+    if (Array.isArray(parsed.ingredients) && parsed.ingredients.length) {
+      draft.ingredients = parsed.ingredients.map((i) => ({ id: uid(), name: i.name || '', concentration: i.concentration || '' }));
+    }
+    if (parsed.usageAr) draft.usageAr = parsed.usageAr;
+    if (parsed.warningsAr) draft.warningsAr = parsed.warningsAr;
+
+    document.getElementById('fNameAr').value = draft.nameAr;
+    document.getElementById('fNameEn').value = draft.nameEn;
+    document.getElementById('fUsage').value = draft.usageAr;
+    document.getElementById('fWarnings').value = draft.warningsAr;
+    renderFormChips();
+    renderIngredientRows(draft, ingContainer);
+    if (hint) { hint.textContent = 'تم الملء التلقائي - راجع البيانات كويس قبل ما تحفظ.'; hint.style.color = 'var(--teal)'; }
+  } catch (e) {
+    console.error('Autofill error:', e, 'Raw response text:', rawText);
+    if (hint) { hint.textContent = e.message || 'حصل خطأ أثناء البحث. جرب تاني أو املأ البيانات يدويًا.'; hint.style.color = 'var(--danger)'; }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+      feather.replace();
+    }
+  }
+}
+
+function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+function saveDraft(draft) {
+  const clean = {
+    ...draft,
+    nameAr: draft.nameAr.trim(),
+    nameEn: draft.nameEn.trim(),
+    usageAr: draft.usageAr.trim(),
+    warningsAr: draft.warningsAr.trim(),
+    ingredients: draft.ingredients
+      .map(i => ({ ...i, name: i.name.trim(), concentration: i.concentration.trim() }))
+      .filter(i => i.name || i.concentration),
+  };
+  if (!clean.nameAr && !clean.nameEn) { closeModal(); return; }
+  if (clean.id) {
+    state.medications = state.medications.map(m => m.id === clean.id ? clean : m);
+  } else {
+    state.medications.push({ ...clean, id: uid() });
+  }
+  closeModal();
+  updateResults();
+  scheduleSave();
+}
+
+// ---------- delete confirm ----------
+function openConfirmDelete(id) {
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `
+    <div class="overlay" id="deleteOverlay">
+      <div class="modal confirm-modal">
+        <p style="font-size:14px; margin: 0 0 16px;">هل تريد حذف هذا الدواء نهائيًا؟</p>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="cancelDeleteBtn">إلغاء</button>
+          <button class="btn-danger" id="confirmDeleteBtn">حذف</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('cancelDeleteBtn').onclick = closeModal;
+  document.getElementById('deleteOverlay').onclick = (e) => { if (e.target.id === 'deleteOverlay') closeModal(); };
+  document.getElementById('confirmDeleteBtn').onclick = () => {
+    state.medications = state.medications.filter(m => m.id !== id);
+    closeModal();
+    updateResults();
+    scheduleSave();
+  };
+}
+
+// ---------- backup ----------
+function exportData() {
+  const blob = new Blob([JSON.stringify(state.medications, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'medications-backup.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(p => state.medications.push({ ...p, id: uid() }));
+        updateResults();
+        scheduleSave();
+      }
+    } catch (e) { /* ignore malformed file */ }
+  };
+  reader.readAsText(file);
+}
+
+// ---------- init ----------
+async function init() {
+  document.getElementById('themeToggle').onclick = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  };
+  document.getElementById('tabLibrary').onclick = () => switchMode('library');
+  document.getElementById('tabPractice').onclick = () => switchMode('practice');
+  document.getElementById('addBtn').onclick = openAddModal;
+  document.getElementById('searchInput').oninput = (e) => { state.query = e.target.value; updateResults(); };
+  document.getElementById('exportBtn').onclick = exportData;
+  document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
+  document.getElementById('importFile').onchange = (e) => {
+    const file = e.target.files[0];
+    if (file) importData(file);
+    e.target.value = '';
+  };
+  document.getElementById('nextRandomBtn').onclick = () => pickRandom(state.practiceFormFilter);
+
+  try {
+    const t = await window.storage.get('theme', false);
+    if (t && (t.value === 'dark' || t.value === 'light')) state.theme = t.value;
+  } catch (e) { /* no saved theme yet */ }
+  applyTheme();
+
+  try {
+    const m = await window.storage.get('medications', false);
+    if (m && m.value) {
+      const parsed = JSON.parse(m.value);
+      if (Array.isArray(parsed)) state.medications = parsed;
+      lastSavedSnapshot = m.value;
+    }
+  } catch (e) {
+    const note = document.createElement('div');
+    note.style.cssText = 'margin-bottom:16px;border:1px solid var(--card-border);background:var(--teal-bg);padding:12px 14px;border-radius:10px;font-size:13px;';
+    note.textContent = 'لم أستطع تحميل بياناتك المحفوظة سابقًا (قد يكون بسبب انقطاع الاتصال). البيانات الجديدة ستُحفظ فور توفر الاتصال.';
+    document.getElementById('libraryView').prepend(note);
+    setSyncStatus('error');
+  }
+  state.ready = true;
+
+  updateFormChips();
+  updateResults();
+  switchMode('library');
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

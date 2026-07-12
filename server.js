@@ -47,8 +47,9 @@ app.post('/api/autofill', async (req, res) => {
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
-          maxOutputTokens: 1500,
+          maxOutputTokens: 3000,
           responseMimeType: 'application/json',
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
       signal: controller.signal,

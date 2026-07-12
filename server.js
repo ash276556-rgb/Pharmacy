@@ -10,7 +10,7 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL = 'gemini-2.5-flash'; // موديل من الفئة المجانية
+const MODEL = 'gemini-flash-latest'; // موديل من الفئة المجانية
 
 if (!API_KEY) {
   console.error('❌ لازم تحط GEMINI_API_KEY في متغيرات البيئة (environment variables) قبل ما تشغل السيرفر.');
